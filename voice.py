@@ -55,6 +55,17 @@ def split_voice(text):
     return m.groups() if m else (DEFAULT_VOICE, text)
 
 
+def trim(wav, rate, quiet=0.01):
+    """The sound without the silence around it, and how many seconds were cut from the start."""
+    import numpy as np
+
+    loud = np.flatnonzero(np.abs(wav) > quiet)
+    if not len(loud):
+        return wav, 0.0
+    first = max(0, loud[0] - int(0.04 * rate))
+    return wav[first:loud[-1] + int(0.08 * rate)], first / rate
+
+
 def on_gpu_english():
     import numpy as np
     from kokoro import KPipeline
@@ -80,9 +91,13 @@ def on_gpu_english():
                     space = bool(tok.whitespace)
                 parts.append(wav)
                 length += len(wav) / rate
-            times.append({"line": n, "text": s, "start": round(t, 3), "end": round(t + length, 3), "words": words})
-            audio += [*parts, np.zeros(int(PAUSE * rate), dtype=np.float32)]
-            t += length + PAUSE
+            wav, cut = trim(np.concatenate(parts), rate)
+            for w in words:
+                w["start"], w["end"] = round(max(t, w["start"] - cut), 3), round(w["end"] - cut, 3)
+            end = t + len(wav) / rate
+            times.append({"line": n, "text": s, "start": round(t, 3), "end": round(end, 3), "words": words})
+            audio += [wav, np.zeros(int(PAUSE * rate), dtype=np.float32)]
+            t = end + PAUSE
     save(audio, rate, times, t)
 
 
@@ -151,7 +166,7 @@ def make(script, out, lang="hi", ref=None):
             uploads.append((clip, "/content/ref.wav"))
         # Colab's own Python and torch are newer than Chatterbox supports, so it gets a separate environment.
         # setuptools<81: the watermarker imports pkg_resources, which newer versions dropped.
-        packages = ["kokoro==0.9.4", "pip", SPACY] if lang == "en" and not ref else ["setuptools<81", CODE]
+        packages = ["kokoro==0.9.4", "torch==2.6.0", "transformers==5.2.0", "pip", SPACY] if lang == "en" and not ref else ["setuptools<81", CODE]
         run_on_gpu(uploads,
                    [["uv", "venv", "-q", "--python", "3.11", "/content/env"],
                     ["uv", "pip", "install", "-q", "--python", py, "soundfile", *packages],
@@ -173,6 +188,10 @@ def self_test():
         f.write_text("एक। दो।\n\nतीन\n", encoding="utf-8")
         assert read_lines(f) == [(0, "एक"), (0, "दो"), (1, "तीन")]
     assert split_voice("[af_heart] Hi there.") == ("af_heart", "Hi there.") and split_voice("Hi.") == (DEFAULT_VOICE, "Hi.")
+    import numpy as np
+    wav, cut = trim(np.concatenate([np.zeros(500), np.ones(1000), np.zeros(700)]), 1000)
+    assert len(wav) == 40 + 1000 + 79 and cut == 0.46
+    assert trim(np.zeros(10), 1000)[1] == 0.0
     print("self-test ok")
 
 
