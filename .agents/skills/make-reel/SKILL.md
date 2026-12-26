@@ -71,7 +71,7 @@ If `channel.md` says to show the script first, stop here. Show the title, then o
 
 This makes the voices, pictures and motion on the free GPU, then a first edit in `work/plan.json`. It takes 25 to 45 minutes, and prints progress as it goes. Let it finish, and run one reel at a time.
 
-Open `contact_sheet.png` and every file in `images/`. Look for extra fingers, broken faces, a character that changes, or an image that does not match its line. To redo images, change the `show` text of those scenes and run the draft again. To redo only the motion, change `move`. If any step fails, read `FIXES.md`.
+Open `contact_sheet.png` and every file in `images/`. Look for extra fingers, broken faces, a character that changes, or an image that does not match its line. To redo images, change the `show` text of those scenes and run the draft again. To redo only the motion, change `move`. If any step fails, read `FIXES.md`, fix the cause, and run the same command again in the same turn. Do not end your turn with a plan or a progress report: you are done only when the video is in `UPLOAD/`, or when the user must do something.
 
 ## 4. Edit it like a professional
 

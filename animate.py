@@ -10,13 +10,18 @@ import json, math, sys, tempfile, zipfile
 from pathlib import Path
 
 REPO, REV = "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers", "3e187042a324f6f5fb68fd22110a78725253de8f"
-W, H, FPS = 704, 1280, 24         # the size the model was trained on; both must divide by 32
+FPS = 24
 MAX_FRAMES = 121                  # the longest the model was trained on
 SKIP = 8                          # the first frames are pale while the motion starts, so they are cut
 MAX_SECONDS = (MAX_FRAMES - SKIP) / FPS
 # A small fast decoder (MIT licence); the model's own one needs 3 minutes per clip on this GPU.
 DECODER = "https://raw.githubusercontent.com/madebyollin/taehv/9055eee0391548d1787938d040a161cbe396bf98/"
 STEPS = (1000, 757, 522)          # the noise levels this fast version was trained for
+
+
+def clip_size(frames):
+    """The size the model was trained on, or a smaller one for long clips, which would not fit in 15 GB."""
+    return (704, 1280) if frames <= 89 else (576, 1024)
 
 
 def frame_count(seconds):
@@ -60,9 +65,9 @@ def on_gpu():
     std = torch.tensor(vae.config.latents_std, device="cuda").view(1, -1, 1, 1, 1)
     firsts = []
     for j in jobs:
-        img = ImageOps.fit(Image.open(f"/content/{j['file']}").convert("RGB"), (W, H), Image.LANCZOS)
+        img = ImageOps.fit(Image.open(f"/content/{j['file']}").convert("RGB"), clip_size(j["frames"]), Image.LANCZOS)
         x = torch.from_numpy(np.array(img)).float().permute(2, 0, 1)[None, :, None].cuda() / 127.5 - 1
-        firsts.append((vae.encode(x).latent_dist.mode() - mean) / std)
+        firsts.append(((vae.encode(x).latent_dist.mode() - mean) / std).cpu())
     del vae
     free()
 
@@ -70,6 +75,7 @@ def on_gpu():
     latents = []
     for n, (j, text, first) in enumerate(zip(jobs, texts, firsts), 1):
         start, gen = time.time(), torch.Generator("cuda").manual_seed(j.get("seed", n))
+        first, text = first.cuda(), text.cuda()
         shape = (1, first.shape[1], (j["frames"] - 1) // 4 + 1, *first.shape[-2:])
         keep = torch.ones(1, 1, *shape[2:], device="cuda")
         keep[:, :, 0] = 0                              # frame 1 is the still image and stays untouched
@@ -77,12 +83,15 @@ def on_gpu():
         for i, t in enumerate(STEPS):
             x = (1 - keep) * first + keep * x
             times = (keep[0, 0, :, ::2, ::2] * t).flatten()[None]
-            flow = net(x.half(), timestep=times, encoder_hidden_states=text.cuda(), return_dict=False)[0].float()
+            flow = net(x.half(), timestep=times, encoder_hidden_states=text, return_dict=False)[0].float()
             x = x - t / 1000 * flow                    # the model's guess of the finished clip
+            del flow
             if i + 1 < len(STEPS):
                 s = STEPS[i + 1] / 1000
                 x = (1 - s) * x + s * torch.randn(shape, generator=gen, device="cuda")
         latents.append(((1 - keep) * first + keep * x).cpu())
+        del first, text, keep, x
+        free()
         print(f"clip {n}/{len(jobs)}: {j['frames']} frames, {time.time() - start:.0f} s", flush=True)
     print(f"peak GPU memory {torch.cuda.max_memory_allocated() / 2**30:.1f} GB")
     del net
@@ -100,7 +109,8 @@ def on_gpu():
             video = (video - m) / d * still.std((0, 2, 3), keepdim=True) + still.mean((0, 2, 3), keepdim=True)
             frames = (video.clamp(0, 1) * 255).round().byte().permute(0, 2, 3, 1).cpu().numpy()
             out = f"/content/{n:02d}.mp4"
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+            size = f"{frames.shape[2]}x{frames.shape[1]}"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", size, "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", out], input=frames.tobytes(), check=True)
             z.write(out, f"{n:02d}.mp4")
             print(f"saved clip {n}/{len(jobs)}: {time.time() - start:.0f} s", flush=True)
@@ -126,6 +136,7 @@ def make(jobs, out, base="."):
 
 
 def self_test():
+    assert all(side % 32 == 0 for n in (33, 121) for side in clip_size(n))
     assert [frame_count(s) for s in (0.5, 2.0, MAX_SECONDS, 9)] == [33, 57, 121, 121]
     for s in range(5, 48):
         n = frame_count(s / 10)
