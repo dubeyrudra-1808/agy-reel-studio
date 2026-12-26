@@ -40,9 +40,10 @@ After that, "make a video" is all you say. The reel and its caption, title and h
 
 ## Pick any look
 
-One scene, eight styles. The same small model on the same free GPU made all of them.
+One scene, different styles. The same small model on the same free GPU made all of them. Anime, claymation, watercolour,
+pixel art or your own idea work too.
 
-<img src="docs/styles.jpg" width="100%" alt="The same scene as anime, 3D cartoon, claymation, paper cut-out, comic, watercolour, pixel art and oil painting">
+<img src="docs/styles.jpg" width="100%" alt="The same scene as a 3D cartoon, paper cut-out, comic book and oil painting">
 
 ## What you get
 
@@ -95,6 +96,8 @@ your own voice. You can change them at any time: just tell `agy`.
 
 ## Good to know
 
+- **AI mistakes:** a third hand or a floating object still happens. The agent checks every picture, but look at the video
+  yourself before you post it, and tell `agy` which scene to redo.
 - **Free GPU:** Colab gives one free GPU at a time, does not promise one, and has a daily limit. See the
   [Colab FAQ](https://research.google.com/colaboratory/faq.html). One reel a day is realistic.
 - **Colab on Windows:** Google does not officially support its command-line tool on Windows yet. It works here, but an

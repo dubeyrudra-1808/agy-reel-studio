@@ -14,7 +14,7 @@ Read `channel.md`. It keeps the channel the same from reel to reel, which is wha
 If the file does not exist, this is a new channel, and the user decides what it becomes. Send one short message with these numbered choices. Say that "you choose" is a fine answer to any of them, or to all:
 
 1. **Theme:** offer four different ideas, such as an original anime story, strange true facts, tiny moral stories or a funny everyday hero.
-2. **Art style:** 2D anime, 3D cartoon, claymation, paper cut-out, comic book, watercolour, pixel art, oil painting, or their own idea. Point to `docs/styles.jpg`, which shows all eight.
+2. **Art style:** 2D anime, 3D cartoon, claymation, paper cut-out, comic book, watercolour, pixel art, oil painting, or their own idea. Point to `docs/styles.jpg`, which shows some of them.
 3. **Main character:** they describe one, save a picture as `channel/hero.png`, or let you invent one.
 4. **Language and voices:** point to `voice-samples.mp3` and the numbers in `VOICES.md`. They can also use their own voice.
 5. **Caption style:** offer three from the list in step 2 of this skill, each with four words on how it looks.
@@ -71,7 +71,7 @@ If `channel.md` says to show the script first, stop here. Show the title, then o
 
 This makes the voices, pictures and motion on the free GPU, then a first edit in `work/plan.json`. It takes 25 to 45 minutes, and prints progress as it goes. Let it finish, and run one reel at a time.
 
-Open `contact_sheet.png` and every file in `images/`. Look for extra fingers, broken faces, a character that changes, or an image that does not match its line. To redo images, change the `show` text of those scenes and run the draft again. To redo only the motion, change `move`. If any step fails, read `FIXES.md`, fix the cause, and run the same command again in the same turn. Do not end your turn with a plan or a progress report: you are done only when the video is in `UPLOAD/`, or when the user must do something.
+Open `contact_sheet.png` and every file in `images/`. Look at each picture on its own, and check in this order: two hands and two arms for every person, fingers, faces, objects that float or are held by nobody, a character that changes, and whether the picture matches its line. Say in `show` what each hand does when somebody holds something. To redo images, change the `show` text of those scenes and run the draft again. To redo only the motion, change `move`. If any step fails, read `FIXES.md`, fix the cause, and run the same command again in the same turn. Do not end your turn with a plan or a progress report: you are done only when the video is in `UPLOAD/`, or when the user must do something.
 
 ## 4. Edit it like a professional
 
