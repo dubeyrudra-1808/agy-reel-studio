@@ -31,14 +31,27 @@ agy
 
 `setup.ps1` asks before it installs a missing program. `colab usage` signs you in once.
 
-In `agy`, say **make a video**. The first time, it asks four short questions and writes your channel guide to
-`channel.md`. After that you only say "make a video", or double-click `Make Reel.cmd`.
+In `agy`, say **make a video**. The first time, you choose the theme, art style, character,
+voices, caption style and length, or say "you choose". It writes your answers to `channel.md`. After that you only say "make a video", or double-click `Make Reel.cmd`.
 
 `agy` asks before it runs a command. For the two `reel.py` commands you can choose "always allow". Do not allow
 everything.
 
 A reel takes about 25 to 45 minutes. The studio keeps the PC awake while it works, but leave the lid open and the charger
 in. The video and its text appear in `UPLOAD/`. You post them yourself.
+
+## Change anything
+
+Talk to `agy` in plain words, before or after a video is made:
+
+- "Show me the script first from now on."
+- "The ending is boring. Give me three other endings."
+- "Make scene 3 a rooftop chase."
+- "Use voice 4 for the hero."
+- "Change the art style to claymation."
+- "Bigger captions, and no sound effects."
+
+It remakes only the parts that changed, and keeps the old script so you can go back.
 
 ## Your main character
 

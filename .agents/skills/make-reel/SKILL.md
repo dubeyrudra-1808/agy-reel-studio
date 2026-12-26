@@ -11,12 +11,15 @@ The user wants no manual work. After the channel exists, do every step yourself,
 
 Read `channel.md`. It keeps the channel the same from reel to reel, which is what turns viewers into followers. Follow its language, hero, look, voices and story plan exactly, and never replace it.
 
-If the file does not exist, this is a new channel. Ask these four things in one short message, and accept "you choose":
+If the file does not exist, this is a new channel, and the user decides what it becomes. Send one short message with these numbered choices. Say that "you choose" is a fine answer to any of them, or to all:
 
-1. What is the channel about? Offer three ideas, such as an original anime story, strange true facts or tiny moral stories.
-2. Which language?
-3. Do you have a picture of your main character? If so, save it as `channel/hero.png`.
-4. Which voices? Point to `voice-samples.mp3` and the numbers in `VOICES.md`. They can also use their own voice.
+1. **Theme:** offer four different ideas, such as an original anime story, strange true facts, tiny moral stories or a funny everyday hero.
+2. **Art style:** 2D anime, 3D cartoon, claymation, paper cut-out, comic book, watercolour, pixel art, or their own idea.
+3. **Main character:** they describe one, save a picture as `channel/hero.png`, or let you invent one.
+4. **Language and voices:** point to `voice-samples.mp3` and the numbers in `VOICES.md`. They can also use their own voice.
+5. **Caption style:** offer three from the list in step 2 of this skill, each with four words on how it looks.
+6. **Length:** about 20, 30 or 45 seconds.
+7. **Script check:** should you show the script before making the video, or just make it?
 
 Then write `channel.md` with these parts:
 
@@ -26,6 +29,7 @@ Then write `channel.md` with these parts:
 - **Look:** one stylised art style and light, used in every reel.
 - **Cast:** the `voices` for `reel.json`, one name from `VOICES.md` for each character. If the user records their own voice, write `clone` instead. Change them whenever the user asks.
 - **Story plan:** if it is a series, ten episodes in one line each, with a question at the end of every one.
+- **Captions, length and script check:** what the user chose.
 - **Never:** what this channel does not do.
 
 The hero, look and voices stay the same. The story, setting, hook and twist must be new every time, because YouTube does not pay for videos that feel copied from one template.
@@ -42,7 +46,7 @@ The hero, look and voices stay the same. The story, setting, hook and twist must
 Create `reels/<name>/reel.json`. The format is at the top of `reel.py`.
 
 - **Hook:** scene 1 opens with the most surprising part, in under 3 seconds. No greeting and no introduction.
-- **Length:** 7 to 10 scenes, 20 to 35 seconds in total. That is about 55 to 80 spoken words.
+- **Length:** the one in `channel.md`, otherwise 20 to 35 seconds. Plan 7 to 10 scenes and 55 to 80 spoken words for 30 seconds.
 - **Each scene:** one sentence of 5 to 12 words. Every scene adds something new. Put a turn or twist near the middle.
 - **Ending:** the last line leads back into the first line, so the video loops.
 - **Language:** the one in `channel.md`. For English set `lang` to `en`, and write short, plain, spoken lines that a 14-year-old anywhere understands. For Hindi set `hi`, and write everything in Devanagari, also common English words such as फ़ोन.
@@ -54,6 +58,10 @@ Create `reels/<name>/reel.json`. The format is at the top of `reel.py`.
 - **Hero:** if `channel.md` names a hero picture, put it in `hero`, and add `"hero": false` to scenes where the hero is not visible. Without a picture, set `same_character` to true and show the hero clearly in scene 1, because every other scene copies that image.
 - **Style:** `bold-bounce`, `comic-panel`, `paper-cut`, `sticker-pop`, `vhs-tape`, `kinetic-launch`, `halo-cut` or `doc-real`. Pick what fits the story.
 - **Post text:** fill in `caption`, `hashtags` (3 to 5), `youtube_title` and `sound`, using the `caption-and-seo` skill. End the caption with one easy question, so people comment. Use `viral-hook-writer` and `hinglish-creator-copy` for hook ideas.
+
+### Script check
+
+If `channel.md` says to show the script first, stop here. Show the title, then one numbered line per scene with what is said and what is seen, and ask what to change. Change only what the user asks for, show those lines again, and go on when they agree. The slow GPU work starts only after that.
 
 ## 3. Make the draft
 
@@ -94,7 +102,26 @@ Now judge the result as a stranger who is scrolling. Score each from 1 to 10: ho
 - Then ask one thing: how many views did yesterday's reel get? Do not ask before the video is ready.
 - Never promise views.
 
-## 6. Get better every time
+## 6. When the user wants changes
+
+Do it yourself, and tell the user only what changed and how long it takes. Copy the reel folder's `reel.json` to `reel.old.json` first, so you can go back.
+
+| The user says | Change | Then run |
+| --- | --- | --- |
+| The story, a line or the ending is not good | `say`, and `show` where needed, in `reel.json` | `draft`, edit again, `render` |
+| A picture is wrong | `show` of that scene | `draft`, edit again, `render` |
+| The movement is wrong | `move` of that scene | `draft`, edit again, `render` |
+| Another voice | `voices` in `reel.json` | `draft`, edit again, `render` |
+| Captions, zooms, sounds or music | `work/plan.json` | `render` |
+| Another caption style | `style` in `reel.json` | `draft`, edit again, `render` |
+| Always do it this way from now on | `channel.md` | nothing |
+| A new theme, hero or art style for the whole channel | show the new `channel.md` part first, and save the old file as `channel.old.md` | nothing |
+
+`draft` makes only what changed: new voices when a line changed, new pictures when a `show` changed, and new motion for changed pictures. It always writes a new `work/plan.json`, so do your edit of step 4 again.
+
+If the user only says "I don't like it", offer three short, clearly different directions and let them pick one.
+
+## 7. Get better every time
 
 - When the user reports results, write views, average watch time and shares in `ideas.md` next to that reel.
 - After every 5 reels with numbers, compare the best and the worst. Write what the best had in common as a rule at the top of `ideas.md`, and follow it.

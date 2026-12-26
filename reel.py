@@ -24,9 +24,9 @@ reel.json:
 
 draft writes work/plan.json (the edit) and contact_sheet.png. render writes final.mp4, and puts the
 video and its copy-paste text in UPLOAD/ for the user.
-draft reuses the voice and images when their text did not change, but always writes a new plan.json.
+draft makes only the voices, pictures and clips whose text changed, but always writes a new plan.json.
 """
-import ctypes, json, os, shutil, subprocess, sys
+import ctypes, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -141,8 +141,62 @@ def core(script, *args):
         sys.exit(f"{script} failed, see the message above")
 
 
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def make_pictures(r, pics):
+    """One picture per scene. Only scenes whose text or hero changed are made again."""
+    import images
+
+    prompts = [image_prompt(r.get("look", ""), s) for s in r["scenes"]]
+    files = [pics / f"{n:02d}.png" for n in range(1, len(prompts) + 1)]
+    made, hero = read_json(pics / "made.json"), r.get("hero", "")
+    todo = [n for n, p in enumerate(prompts) if not files[n].is_file() or made.get(files[n].name) != [p, hero]]
+    ref, same = ROOT / hero if hero else None, bool(r.get("same_character")) and not hero
+    if same and 0 in todo:
+        todo = list(range(len(prompts)))  # everyone copies scene 1, so a new scene 1 changes all
+    elif same:
+        ref, same = files[0], False
+    if todo:
+        with tempfile.TemporaryDirectory() as td:
+            listing = Path(td) / "prompts.txt"
+            listing.write_text("\n".join(prompts[n] for n in todo), encoding="utf-8")
+            images.make(listing, Path(td) / "new", same, 1, ref=ref)
+            pics.mkdir(exist_ok=True)
+            for i, n in enumerate(todo, 1):
+                shutil.move(Path(td) / "new" / f"{i:02d}.png", files[n])
+                made[files[n].name] = [prompts[n], hero]
+        (pics / "made.json").write_text(json.dumps(made, ensure_ascii=False, indent=1), encoding="utf-8")
+    return files
+
+
+def make_clips(r, pictures, lengths, clips):
+    """{scene number: clip} for scenes with "move". Only scenes whose picture or motion changed are made again."""
+    import animate
+
+    made, jobs, found = read_json(clips / "made.json"), [], {}
+    for n, s in enumerate(r["scenes"]):
+        if not s.get("move") or lengths[n] > animate.MAX_SECONDS:
+            continue
+        found[n] = clips / f"{n + 1:02d}.mp4"
+        motion, stamp = one_line(f"{r.get('look', '')}. {s['move']}".lstrip(". ")), pictures[n].stat().st_mtime
+        old = made.get(found[n].name)
+        if not (found[n].is_file() and old and old[:2] == [motion, stamp] and old[2] >= lengths[n]):
+            jobs.append((n, [motion, stamp, lengths[n]]))
+    if jobs:
+        with tempfile.TemporaryDirectory() as td:
+            animate.make([{"image": str(pictures[n]), "motion": key[0], "seconds": key[2]} for n, key in jobs], Path(td) / "new")
+            clips.mkdir(exist_ok=True)
+            for i, (n, key) in enumerate(jobs, 1):
+                shutil.move(Path(td) / "new" / f"{i:02d}.mp4", found[n])
+                made[found[n].name] = key
+        (clips / "made.json").write_text(json.dumps(made, ensure_ascii=False, indent=1), encoding="utf-8")
+    return found
+
+
 def draft(path):
-    import animate, images, voice
+    import voice
 
     path = Path(path).resolve()
     r, here = load(path), path.parent
@@ -155,30 +209,15 @@ def draft(path):
     if not (same_as_before(here / "voice.key", f"{r['lang']} {r.get('clone', '')}\n{lines}") and wav.is_file()):
         wav.unlink(missing_ok=True)
         voice.make(script, wav, r["lang"], ROOT / r["clone"] if r.get("clone") else None)
-    prompts = here / "prompts.txt"
-    text = "\n".join(image_prompt(r.get("look", ""), s) for s in scenes)
-    want = [pics / f"{i:02d}.png" for i in range(1, len(scenes) + 1)]
-    if not (same_as_before(prompts, text) and all(p.is_file() for p in want)):
-        for p in want:
-            p.unlink(missing_ok=True)
-        images.make(prompts, pics, bool(r.get("same_character")), 1, ref=ROOT / r["hero"] if r.get("hero") else None)
+    want = make_pictures(r, pics)
 
     sentences = json.loads(wav.with_suffix(".json").read_text(encoding="utf-8"))
     lengths = scene_lengths(sentences, len(scenes))
     work.mkdir(exist_ok=True)
 
-    clips = here / "clips"
-    moving = [n for n, s in enumerate(scenes) if s.get("move") and lengths[n] <= animate.MAX_SECONDS]
-    jobs = [{"image": f"images/{n + 1:02d}.png", "motion": one_line(f"{r.get('look', '')}. {scenes[n]['move']}".lstrip(". ")), "seconds": lengths[n]} for n in moving]
-    files = [clips / f"{i:02d}.mp4" for i in range(1, len(jobs) + 1)]
-    key = json.dumps([jobs, [want[n].stat().st_mtime for n in moving]], ensure_ascii=False)
-    if jobs and not (same_as_before(here / "clips.key", key) and all(f.is_file() for f in files)):
-        for f in files:
-            f.unlink(missing_ok=True)
-        animate.make(jobs, clips, here)
-    shots = [{"src": str(p), "dur": d} for p, d in zip(want, lengths)]
-    for n, f in zip(moving, files):
-        shots[n] = {"src": str(f), "in": 0, "out": lengths[n], "audio": "mute"}
+    clips = make_clips(r, want, lengths, here / "clips")
+    shots = [{"src": str(clips[n]), "in": 0, "out": d, "audio": "mute"} if n in clips else {"src": str(p), "dur": d}
+             for n, (p, d) in enumerate(zip(want, lengths))]
 
     spec = work / "spec.json"
     spec.write_text(json.dumps({
@@ -254,6 +293,50 @@ Turn ON the AI label. Instagram: "AI info". YouTube: "AI use".
 """
 
 
+def test_only_changes_are_made():
+    import animate, images
+
+    calls, real = [], (images.make, animate.make)
+
+    def fake_pictures(listing, out, same, seed, square=False, ref=None):
+        prompts = images.read_prompts(listing)
+        calls.append((len(prompts), same, Path(ref).name if ref else None))
+        Path(out).mkdir(parents=True)
+        for i, (text, _) in enumerate(prompts, 1):
+            (Path(out) / f"{i:02d}.png").write_text(text, encoding="utf-8")
+
+    def fake_clips(jobs, out, base="."):
+        calls.append([Path(j["image"]).name for j in jobs])
+        Path(out).mkdir(parents=True)
+        for i, j in enumerate(jobs, 1):
+            (Path(out) / f"{i:02d}.mp4").write_text(j["motion"], encoding="utf-8")
+
+    images.make, animate.make = fake_pictures, fake_clips
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            pics, clips = Path(td) / "images", Path(td) / "clips"
+            r = {"same_character": True, "scenes": [{"show": x, "move": "m" + x} for x in "abc"]}
+
+            def run(lengths):
+                calls.clear()
+                return make_clips(r, make_pictures(r, pics), lengths, clips)
+
+            run([2, 2, 9])
+            assert calls == [(3, True, None), ["01.png", "02.png"]]      # scene 3 is too long to move
+            run([2, 1.5, 9])
+            assert calls == []                                             # shorter scenes reuse their clip
+            r["scenes"][1]["show"] = "B"
+            run([2, 2, 9])
+            assert calls == [(1, False, "01.png"), ["02.png"]] and "B." in (pics / "02.png").read_text(encoding="utf-8")
+            r["scenes"][0]["move"] = "jump"
+            assert set(run([2, 2, 9])) == {0, 1} and calls == [["01.png"]]
+            r["scenes"][0]["show"] = "A"
+            run([2, 2, 9])
+            assert calls == [(3, True, None), ["01.png", "02.png"]]        # a new scene 1 changes everyone
+    finally:
+        images.make, animate.make = real
+
+
 def self_test():
     s = [{"line": 0, "text": "एक दो", "start": 0.0, "end": 1.0}, {"line": 0, "text": "तीन", "start": 1.25, "end": 2.0},
          {"line": 1, "text": "four", "start": 2.25, "end": 3.0}]
@@ -275,6 +358,7 @@ def self_test():
     assert t["vars"]["--font-cap"] == t["vars"]["--font-display"] == "'Baloo 2','Bangers',cursive"
     assert t["fontsUrl"] == "https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Bangers&display=swap"
     assert os.name != "nt" or stay_awake()
+    test_only_changes_are_made()
     print("self-test ok")
 
 
