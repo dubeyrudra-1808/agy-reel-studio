@@ -14,7 +14,7 @@ Read `channel.md`. It keeps the channel the same from reel to reel, which is wha
 If the file does not exist, this is a new channel, and the user decides what it becomes. Send one short message with these numbered choices. Say that "you choose" is a fine answer to any of them, or to all:
 
 1. **Theme:** offer four different ideas, such as an original anime story, strange true facts, tiny moral stories or a funny everyday hero.
-2. **Art style:** 2D anime, 3D cartoon, claymation, paper cut-out, comic book, watercolour, pixel art, or their own idea.
+2. **Art style:** 2D anime, 3D cartoon, claymation, paper cut-out, comic book, watercolour, pixel art, oil painting, or their own idea. Point to `docs/styles.jpg`, which shows all eight.
 3. **Main character:** they describe one, save a picture as `channel/hero.png`, or let you invent one.
 4. **Language and voices:** point to `voice-samples.mp3` and the numbers in `VOICES.md`. They can also use their own voice.
 5. **Caption style:** offer three from the list in step 2 of this skill, each with four words on how it looks.

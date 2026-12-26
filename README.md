@@ -1,44 +1,74 @@
+<div align="center">
+
 # agy reel studio
 
-Say "make a video". Get a finished vertical reel, with the caption and title ready to paste.
+### Say "make a video". Get a finished animated reel.
 
-An AI agent ([Google Antigravity CLI](https://antigravity.google/), command `agy`) invents the story and directs it.
-The scripts in this repository make the voices, pictures and motion on a free Google Colab GPU, and edit the video on
-your own PC. There are no paid tools and no API keys.
+Story, voices, moving characters, captions, editing and the text for your post, all made by an AI agent.<br>
+**Free GPU. No API keys. No subscriptions.**
 
-You get, for every reel:
+[![MIT licence](https://img.shields.io/badge/licence-MIT-22c55e?style=flat-square)](LICENSE)
+![Cost: 0 dollars](https://img.shields.io/badge/cost-%240-f5b942?style=flat-square)
+![No API keys](https://img.shields.io/badge/API_keys-none-7b3df0?style=flat-square)
+![Windows 11](https://img.shields.io/badge/Windows-11-2e5bff?style=flat-square)
+![Voices in 23 languages](https://img.shields.io/badge/voices-23_languages-ef4444?style=flat-square)
 
-- a 1080x1920 video for Instagram Reels and YouTube Shorts, with captions, sound effects and checked loudness
-- pictures that move, with the same main character in every scene
-- a different voice for each character (English), or one natural voice in 22 other languages, including Hindi
-- a text file with the Instagram caption, hashtags, YouTube title and description
+<img src="docs/demo.gif" width="300" alt="An animated claymation reel about a watchmaker, with captions">
 
-## What you need
+**[Watch the full 30 seconds with sound](https://github.com/dubeyrudra-1808/agy-reel-studio/releases/latest)**
 
-- Windows 11, 8 GB of RAM and about 10 GB of free disk space. No graphics card is needed.
-- A Google account for Antigravity and Colab. Use a personal one: the Colab tool asks for wide access to Google Cloud.
-- Node.js is not needed.
+</div>
 
-## Start
+The agent got one line: *"make a video. This is a new channel: English, you choose the theme."* It invented the channel,
+the watchmaker and the twist, cast three voices, animated nine scenes, edited them, checked its own work and fixed
+what it did not like.
+
+## Three steps
 
 ```powershell
 git clone https://github.com/dubeyrudra-1808/agy-reel-studio.git
 cd agy-reel-studio
 powershell -ExecutionPolicy Bypass -File setup.ps1
-colab usage
-agy
 ```
 
-`setup.ps1` asks before it installs a missing program. `colab usage` signs you in once.
+1. Run the three lines above. The setup asks before it installs a missing program.
+2. Run `colab usage` and sign in with Google, once.
+3. Run `agy` and say **make a video**.
 
-In `agy`, say **make a video**. The first time, you choose the theme, art style, character,
-voices, caption style and length, or say "you choose". It writes your answers to `channel.md`. After that you only say "make a video", or double-click `Make Reel.cmd`.
+The first time, you choose the theme, art style, character, voices, caption style and length, or say "you choose".
+After that, "make a video" is all you say. The reel and its caption, title and hashtags appear in `UPLOAD/`.
+
+## Pick any look
+
+One scene, eight styles. The same small model on the same free GPU made all of them.
+
+<img src="docs/styles.jpg" width="100%" alt="The same scene as anime, 3D cartoon, claymation, paper cut-out, comic, watercolour, pixel art and oil painting">
+
+## What you get
+
+| | |
+| --- | --- |
+| **A character people remember** | Save one picture of your hero. Every scene copies the face, hair and clothes. |
+| **Real motion** | People walk, hair moves, the camera pushes in. It is not a slideshow. |
+| **A cast** | A different voice for each character in English. One natural voice, or your own, in 22 other languages. |
+| **A real edit** | Word-by-word captions, zooms, sound effects, even loudness, and a quality check before you see it. |
+| **Changes in plain words** | "The ending is boring, give me three others." Only the changed scenes are made again. |
+| **An agent that learns** | Tell it how many views a reel got. It keeps notes, and repeats what worked. |
+
+## What you need
+
+- Windows 11, 8 GB of RAM and about 10 GB of free disk space. No graphics card is needed.
+- A Google account for Antigravity and Colab. Use a personal one: the Colab tool asks for wide access to Google Cloud.
+
+## Daily use
+
+Say "make a video" in `agy`, or double-click `Make Reel.cmd`.
 
 `agy` asks before it runs a command. For the two `reel.py` commands you can choose "always allow". Do not allow
 everything.
 
-A reel takes about 25 to 45 minutes. The studio keeps the PC awake while it works, but leave the lid open and the charger
-in. The video and its text appear in `UPLOAD/`. You post them yourself.
+A reel takes about 45 to 60 minutes, and most of that is waiting for the free GPU. The studio keeps the PC awake while
+it works, but leave the lid open and the charger in. You post the video yourself.
 
 ## Change anything
 
@@ -93,6 +123,16 @@ your own voice. You can change them at any time: just tell `agy`.
 Every script has a self-test: `.venv\Scripts\python.exe reel.py --self-test`
 
 To edit footage you filmed yourself, put it in `footage/` and tell `agy` what you want.
+
+## Help wanted
+
+This is a young project, tested on one Windows PC so far. The most useful things you can do:
+
+- **Try it and tell us** where the setup failed, in an [issue](https://github.com/dubeyrudra-1808/agy-reel-studio/issues).
+- **Mac and Linux:** the scripts are plain Python, but there is only a Windows setup.
+- **Show your reel** in an issue. Good ones go into this page, with a link to your channel.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). If the studio made you a reel you like, a star helps other people find it.
 
 ## Licences
 
