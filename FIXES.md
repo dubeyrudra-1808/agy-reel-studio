@@ -1,0 +1,18 @@
+# Known problems and fixes
+
+Add a line here each time you solve something new.
+
+| What you see | What to do |
+| --- | --- |
+| `Allocation refused` or `Colab step failed: new` | Colab allows one free GPU at a time, and has a daily limit. Run `colab sessions`. If one is left from this studio (`studio-...`), run `colab stop -s <name>`. Otherwise wait a few hours. |
+| Colab prints a Google sign-in link | The sign-in expired. Ask the user to run `colab usage` in a new PowerShell window and sign in with the same Google account. |
+| `CUDA out of memory` in `images.py` | Lower `H` and `W` at the top of `images.py`, for example 672 x 1184. Both must divide by 16. |
+| The voice says a word wrongly | Spell it the way it sounds, or use a simpler word. Write numbers as words. |
+| The voice adds noise or repeats itself | Split the sentence into two shorter ones and run the draft again. |
+| The character changes between scenes | Describe the same clothes, hair and age in every `show`, and use the `hero` picture from `channel.md`. |
+| The hero appears in a scene where nobody should be | Add `"hero": false` to that scene and run the draft again. |
+| A face or a detail changes while it moves | Lower `START` in `animate.py`, for example from 950 to 900. The picture then moves a little less. |
+| Captions show empty boxes | The style's font has no letters for this language. Pick another style from the list in the `make-reel` skill. |
+| Captions are slightly off the voice | Run `pack/video-studio-core/scripts/transcribe.py` with `--text` on the sentence that is off, and copy its times into `words` in `work/plan.json`. |
+| The render is very slow or the PC freezes | Close Chrome and other apps. Change `--workers` from 2 to 1 in `reel.py`. |
+| `ffmpeg` is not found | Open a new terminal. If it still fails, run `winget install Gyan.FFmpeg`. |

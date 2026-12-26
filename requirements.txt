@@ -1,0 +1,10 @@
+# Core runtime for video-studio-core (FFmpeg full build must also be on PATH).
+numpy==2.5.5
+pillow==13.0.0
+opencv-contrib-python-headless==5.1.0.95   # cv2.ximgproc guided filter for the matte; use opencv-contrib-python on desktops
+mediapipe==1.5.0   # face tracking and person matte
+faster-whisper==1.2.1   # transcription + Silero VAD
+playwright==1.66.1               # motion-graphics renderer
+fonttools==4.69.1   # QC glyph coverage
+fastapi==0.168.5   # local review app
+uvicorn==0.58.0
