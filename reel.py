@@ -26,13 +26,20 @@ draft writes work/plan.json (the edit) and contact_sheet.png. render writes fina
 video and its copy-paste text in UPLOAD/ for the user.
 draft reuses the voice and images when their text did not change, but always writes a new plan.json.
 """
-import json, shutil, subprocess, sys
+import ctypes, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PACK = ROOT / "pack"
 CORE = PACK / "video-studio-core" / "scripts"
 GENRE = "faceless-explainer"
+
+
+def stay_awake():
+    """Windows does not go to sleep by itself until this program ends. Closing the lid still puts it to sleep."""
+    if os.name == "nt":
+        keep_on, system = 0x80000000, 0x00000001
+        return ctypes.windll.kernel32.SetThreadExecutionState(ctypes.c_uint(keep_on | system)) != 0
 
 
 def load(path):
@@ -267,6 +274,7 @@ def self_test():
     use_hindi_font(t)
     assert t["vars"]["--font-cap"] == t["vars"]["--font-display"] == "'Baloo 2','Bangers',cursive"
     assert t["fontsUrl"] == "https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Bangers&display=swap"
+    assert os.name != "nt" or stay_awake()
     print("self-test ok")
 
 
@@ -274,6 +282,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test"]:
         self_test()
     elif len(sys.argv) == 3 and sys.argv[1] in ("draft", "render"):
+        stay_awake()
         {"draft": draft, "render": render}[sys.argv[1]](sys.argv[2])
     else:
         sys.exit(__doc__)

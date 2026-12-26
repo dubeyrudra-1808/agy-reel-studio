@@ -4,6 +4,7 @@ Add a line here each time you solve something new.
 
 | What you see | What to do |
 | --- | --- |
+| `Lost contact with the Colab machine` | The PC was asleep, its lid was closed or the internet was off, so Google ended the job. Keep it plugged in with the lid open and run the same command again. Finished steps are reused. |
 | `Allocation refused` or `Colab step failed: new` | Colab allows one free GPU at a time, and has a daily limit. Run `colab sessions`. If one is left from this studio (`studio-...`), run `colab stop -s <name>`. Otherwise wait a few hours. |
 | Colab prints a Google sign-in link | The sign-in expired. Ask the user to run `colab usage` in a new PowerShell window and sign in with the same Google account. |
 | `CUDA out of memory` in `images.py` | Lower `H` and `W` at the top of `images.py`, for example 672 x 1184. Both must divide by 16. |

@@ -37,7 +37,8 @@ In `agy`, say **make a video**. The first time, it asks four short questions and
 `agy` asks before it runs a command. For the two `reel.py` commands you can choose "always allow". Do not allow
 everything.
 
-A reel takes about 25 to 45 minutes. The video and its text appear in `UPLOAD/`. You post them yourself.
+A reel takes about 25 to 45 minutes. The studio keeps the PC awake while it works, but leave the lid open and the charger
+in. The video and its text appear in `UPLOAD/`. You post them yourself.
 
 ## Your main character
 
