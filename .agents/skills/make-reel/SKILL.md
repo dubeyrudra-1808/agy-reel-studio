@@ -57,7 +57,7 @@ Create `reels/<name>/reel.json`. The format is at the top of `reel.py`.
 - **`look`:** copy it from `channel.md`. It should be stylised, such as 3D animation, claymation, anime or paper cut-out, not photo-realistic.
 - **Hero:** if `channel.md` names a hero picture, put it in `hero`, and add `"hero": false` to scenes where the hero is not visible. Without a picture, set `same_character` to true and show the hero clearly in scene 1, because every other scene copies that image.
 - **Style:** `bold-bounce`, `comic-panel`, `paper-cut`, `sticker-pop`, `vhs-tape`, `kinetic-launch`, `halo-cut` or `doc-real`. Pick what fits the story.
-- **Post text:** fill in `caption`, `hashtags` (3 to 5), `youtube_title` and `sound`, using the `caption-and-seo` skill. End the caption with one easy question, so people comment. Use `viral-hook-writer` and `hinglish-creator-copy` for hook ideas.
+- **Post text:** fill in `caption`, `hashtags` (3 to 5), `youtube_title` and `sound`. The caption has a first line that makes people curious, one or two short lines about the story, and one easy question at the end, so people comment. Do not add a list of search words.
 
 ### Script check
 

@@ -232,6 +232,7 @@ def draft(path):
     plan = work / "plan.json"
     core("make_plan.py", "--work", work, "--style", PACK / r["style"], "--genre", GENRE, "--format", "9:16", "--title", r["title"])
     p = json.loads(plan.read_text(encoding="utf-8"))
+    p.setdefault("finish", {})["grade"] = "none"  # the styles' colour filters are for camera footage and make AI pictures too dark
     if r["lang"] == "hi":
         use_hindi_font(p["theme"])
     if r.get("music"):
