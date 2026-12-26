@@ -40,10 +40,10 @@ After that, "make a video" is all you say. The reel and its caption, title and h
 
 ## Pick any look
 
-One scene, different styles. The same small model on the same free GPU made all of them. Anime, claymation, watercolour,
-pixel art or your own idea work too.
+One scene, eight styles, all made on the free GPU. A picture takes about 12 seconds, so it is easy to pick the best of a
+few tries. Your own idea for a style works too.
 
-<img src="docs/styles.jpg" width="100%" alt="The same scene as a 3D cartoon, paper cut-out, comic book and oil painting">
+<img src="docs/styles.jpg" width="100%" alt="The same scene as 2D anime, 3D cartoon, claymation, paper cut-out, comic book, watercolour, pixel art and oil painting">
 
 ## What you get
 
@@ -68,7 +68,7 @@ Say "make a video" in `agy`, or double-click `Make Reel.cmd`.
 `agy` asks before it runs a command. For the two `reel.py` commands you can choose "always allow". Do not allow
 everything.
 
-A reel takes about 45 to 60 minutes, and most of that is waiting for the free GPU. The studio keeps the PC awake while
+A reel takes about 45 minutes, and most of that is waiting for the free GPU. The studio keeps the PC awake while
 it works, but leave the lid open and the charger in. You post the video yourself.
 
 ## Change anything

@@ -27,7 +27,7 @@ def on_gpu(same_character, seed, width, height, ref):
 
     os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
     import torch
-    from diffusers import Flux2KleinPipeline
+    from diffusers import Flux2KleinPipeline, Flux2Transformer2DModel
 
     # The T4 has no memory-saving attention or convolution for bfloat16, so those two steps run in another format.
     F, half = torch.nn.functional, torch.bfloat16
@@ -56,7 +56,11 @@ def on_gpu(same_character, seed, width, height, ref):
     gc.collect()
     torch.cuda.empty_cache()
 
-    pipe = load(text_encoder=None, tokenizer=None)
+    # In float16 the T4 makes a picture in 12 seconds, in bfloat16 it needs 62. Only the decoder stays in bfloat16.
+    net = Flux2Transformer2DModel.from_pretrained(REPO, subfolder="transformer", revision=REV, torch_dtype=torch.float16, device_map={"": 0})
+    pipe = load(text_encoder=None, tokenizer=None, transformer=net)
+    decode = pipe.vae.decode
+    pipe.vae.decode = lambda z, **kw: decode(z.to(half), **kw)
     hero = None
     if ref:
         from PIL import Image
@@ -65,7 +69,7 @@ def on_gpu(same_character, seed, width, height, ref):
     with zipfile.ZipFile("/content/images.zip", "w") as z:
         for i, (e, use_hero) in enumerate(embeds, 1):
             t = time.time()
-            img = pipe(image=hero if use_hero else None, prompt_embeds=e.to("cuda"), width=width, height=height, num_inference_steps=4, guidance_scale=1.0,
+            img = pipe(image=hero if use_hero else None, prompt_embeds=e.to("cuda", torch.float16), width=width, height=height, num_inference_steps=4, guidance_scale=1.0,
                        generator=torch.Generator("cuda").manual_seed(seed + i)).images[0]
             if same_character and hero is None and use_hero:
                 hero = img
