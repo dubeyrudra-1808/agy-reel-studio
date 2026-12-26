@@ -33,7 +33,6 @@ ROOT = Path(__file__).resolve().parent
 PACK = ROOT / "pack"
 CORE = PACK / "video-studio-core" / "scripts"
 GENRE = "faceless-explainer"
-MAX_CLIP = 5.0  # seconds; the motion model makes no longer clips
 
 
 def load(path):
@@ -162,7 +161,7 @@ def draft(path):
     work.mkdir(exist_ok=True)
 
     clips = here / "clips"
-    moving = [n for n, s in enumerate(scenes) if s.get("move") and lengths[n] <= MAX_CLIP]
+    moving = [n for n, s in enumerate(scenes) if s.get("move") and lengths[n] <= animate.MAX_SECONDS]
     jobs = [{"image": f"images/{n + 1:02d}.png", "motion": one_line(f"{r.get('look', '')}. {scenes[n]['move']}".lstrip(". ")), "seconds": lengths[n]} for n in moving]
     files = [clips / f"{i:02d}.mp4" for i in range(1, len(jobs) + 1)]
     key = json.dumps([jobs, [want[n].stat().st_mtime for n in moving]], ensure_ascii=False)

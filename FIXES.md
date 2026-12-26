@@ -11,7 +11,8 @@ Add a line here each time you solve something new.
 | The voice adds noise or repeats itself | Split the sentence into two shorter ones and run the draft again. |
 | The character changes between scenes | Describe the same clothes, hair and age in every `show`, and use the `hero` picture from `channel.md`. |
 | The hero appears in a scene where nobody should be | Add `"hero": false` to that scene and run the draft again. |
-| A face or a detail changes while it moves | Lower `START` in `animate.py`, for example from 950 to 900. The picture then moves a little less. |
+| A face or a detail changes while it moves | Ask for one small action in `move` instead of several, or remove `move` so the picture stays still. |
+| A scene does not move | It is spoken for more than 4.7 seconds. Split it into two scenes. |
 | Captions show empty boxes | The style's font has no letters for this language. Pick another style from the list in the `make-reel` skill. |
 | Captions are slightly off the voice | Run `pack/video-studio-core/scripts/transcribe.py` with `--text` on the sentence that is off, and copy its times into `words` in `work/plan.json`. |
 | The render is very slow or the PC freezes | Close Chrome and other apps. Change `--workers` from 2 to 1 in `reel.py`. |

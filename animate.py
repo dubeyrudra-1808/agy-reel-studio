@@ -11,16 +11,17 @@ from pathlib import Path
 
 REPO, REV = "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers", "3e187042a324f6f5fb68fd22110a78725253de8f"
 W, H, FPS = 704, 1280, 24         # the size the model was trained on; both must divide by 32
-MAX_FRAMES = 121                  # 5 s, the longest the model was trained on
+MAX_FRAMES = 121                  # the longest the model was trained on
+SKIP = 8                          # the first frames are pale while the motion starts, so they are cut
+MAX_SECONDS = (MAX_FRAMES - SKIP) / FPS
 # A small fast decoder (MIT licence); the model's own one needs 3 minutes per clip on this GPU.
 DECODER = "https://raw.githubusercontent.com/madebyollin/taehv/9055eee0391548d1787938d040a161cbe396bf98/"
-START = 950                       # 1000 moves most but drifts away from the still; lower stays closer to it
-STEPS = (757, 522)                # the other noise levels this fast version was trained for
+STEPS = (1000, 757, 522)          # the noise levels this fast version was trained for
 
 
 def frame_count(seconds):
-    """The model makes 4n+1 frames, and the first one, the still, is dropped. Round up so the clip covers the scene."""
-    return min(MAX_FRAMES, max(33, 4 * math.ceil(seconds * FPS / 4) + 1))
+    """The model makes 4n+1 frames. Round up, so the clip still covers the scene after the first frames are cut."""
+    return min(MAX_FRAMES, max(33, 4 * math.ceil((seconds * FPS + SKIP - 1) / 4) + 1))
 
 
 def on_gpu():
@@ -72,16 +73,14 @@ def on_gpu():
         shape = (1, first.shape[1], (j["frames"] - 1) // 4 + 1, *first.shape[-2:])
         keep = torch.ones(1, 1, *shape[2:], device="cuda")
         keep[:, :, 0] = 0                              # frame 1 is the still image and stays untouched
-        s = j.get("start", START) / 1000               # begin from the still under heavy noise, so faces and colours stay
-        x = (1 - s) * first + s * torch.randn(shape, generator=gen, device="cuda")
-        steps = (s * 1000, *STEPS)
-        for i, t in enumerate(steps):
+        x = torch.randn(shape, generator=gen, device="cuda")
+        for i, t in enumerate(STEPS):
             x = (1 - keep) * first + keep * x
             times = (keep[0, 0, :, ::2, ::2] * t).flatten()[None]
             flow = net(x.half(), timestep=times, encoder_hidden_states=text.cuda(), return_dict=False)[0].float()
             x = x - t / 1000 * flow                    # the model's guess of the finished clip
-            if i + 1 < len(steps):
-                s = steps[i + 1] / 1000
+            if i + 1 < len(STEPS):
+                s = STEPS[i + 1] / 1000
                 x = (1 - s) * x + s * torch.randn(shape, generator=gen, device="cuda")
         latents.append(((1 - keep) * first + keep * x).cpu())
         print(f"clip {n}/{len(jobs)}: {j['frames']} frames, {time.time() - start:.0f} s", flush=True)
@@ -96,10 +95,10 @@ def on_gpu():
             start = time.time()
             video = dec.decode_video(lat.half().cuda().transpose(1, 2), parallel=False, show_progress_bar=False)[0]
             video = video.float()
-            still = video[:1]                          # match the colours of the moving frames to the still
-            m, d = video[1:].mean((0, 2, 3), keepdim=True), video[1:].std((0, 2, 3), keepdim=True)
+            still, video = video[:1], video[SKIP:]     # match the colours of the moving frames to the still
+            m, d = video.mean((0, 2, 3), keepdim=True), video.std((0, 2, 3), keepdim=True)
             video = (video - m) / d * still.std((0, 2, 3), keepdim=True) + still.mean((0, 2, 3), keepdim=True)
-            frames = (video[1:].clamp(0, 1) * 255).round().byte().permute(0, 2, 3, 1).cpu().numpy()
+            frames = (video.clamp(0, 1) * 255).round().byte().permute(0, 2, 3, 1).cpu().numpy()
             out = f"/content/{n:02d}.mp4"
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", out], input=frames.tobytes(), check=True)
@@ -111,7 +110,7 @@ def make(jobs, out, base="."):
     from gpu import run_on_gpu
 
     files = [Path(base) / j["image"] for j in jobs]
-    remote = [{"file": f"still{i}{f.suffix}", "motion": j["motion"], "frames": frame_count(j["seconds"]), **({"start": j["start"]} if "start" in j else {})} for i, (j, f) in enumerate(zip(jobs, files))]
+    remote = [{"file": f"still{i}{f.suffix}", "motion": j["motion"], "frames": frame_count(j["seconds"])} for i, (j, f) in enumerate(zip(jobs, files))]
     with tempfile.TemporaryDirectory() as td:
         listing, got = Path(td) / "jobs.json", Path(td) / "clips.zip"
         listing.write_text(json.dumps(remote), encoding="utf-8")
@@ -127,8 +126,10 @@ def make(jobs, out, base="."):
 
 
 def self_test():
-    assert [frame_count(s) for s in (0.5, 2.0, 3.2, 9)] == [33, 49, 81, 121]
-    assert all((frame_count(s / 10) - 1) % 4 == 0 and frame_count(s / 10) - 1 >= min(120, s / 10 * FPS) for s in range(5, 80))
+    assert [frame_count(s) for s in (0.5, 2.0, MAX_SECONDS, 9)] == [33, 57, 121, 121]
+    for s in range(5, 48):
+        n = frame_count(s / 10)
+        assert (n - 1) % 4 == 0 and n - SKIP >= min(MAX_SECONDS, s / 10) * FPS - 1e-6, s
     print("self-test ok")
 
 
