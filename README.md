@@ -31,7 +31,7 @@ agy
 
 `setup.ps1` asks before it installs a missing program. `colab usage` signs you in once.
 
-In `agy`, say **make a video**. The first time, it asks three short questions and writes your channel guide to
+In `agy`, say **make a video**. The first time, it asks four short questions and writes your channel guide to
 `channel.md`. After that you only say "make a video", or double-click `Make Reel.cmd`.
 
 `agy` asks before it runs a command. For the two `reel.py` commands you can choose "always allow". Do not allow
@@ -43,6 +43,11 @@ A reel takes about 25 to 45 minutes. The video and its text appear in `UPLOAD/`.
 
 Save a clear front view of your character as `channel/hero.png`. Every scene copies the face, hair and clothes from it.
 Without a picture, the first scene of each reel sets the look.
+
+## Your voices
+
+Listen to [voice-samples.mp3](voice-samples.mp3) and pick numbers from [VOICES.md](VOICES.md), or record 10 seconds of
+your own voice. You can change them at any time: just tell `agy`.
 
 ## Good to know
 

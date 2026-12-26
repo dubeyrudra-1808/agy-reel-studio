@@ -18,7 +18,7 @@ explorer UPLOAD
 
 Never list folders, create folders, check versions or read files with a command. Use your file tools: they do not ask. Creating `reels/<name>/reel.json` also creates its folder. Both `reel.py` commands take many minutes and print progress. Wait for them to finish, and never start a second one.
 
-What is where: `channel.md` (theme and hero), `ideas.md` (past reels and results), `FIXES.md` (known problems), `reels/<date-name>/` (one folder per reel, with `images/`, `clips/`, `work/plan.json`, `work/review.md`, `contact_sheet.png`), `UPLOAD/` (finished videos and their text), `pack/` (editing engine and styles), `footage/` and `music/` (the user's own files). The format of `reel.json` is at the top of `reel.py`. A file that is missing has not been made yet.
+What is where: `channel.md` (theme, hero and voices), `VOICES.md` (voices to choose from), `ideas.md` (past reels and results), `FIXES.md` (known problems), `reels/<date-name>/` (one folder per reel, with `images/`, `clips/`, `work/plan.json`, `work/review.md`, `contact_sheet.png`), `UPLOAD/` (finished videos and their text), `pack/` (editing engine and styles), `footage/` and `music/` (the user's own files). The format of `reel.json` is at the top of `reel.py`. A file that is missing has not been made yet.
 
 ## Limits
 

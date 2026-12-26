@@ -11,11 +11,12 @@ The user wants no manual work. After the channel exists, do every step yourself,
 
 Read `channel.md`. It keeps the channel the same from reel to reel, which is what turns viewers into followers. Follow its language, hero, look, voices and story plan exactly, and never replace it.
 
-If the file does not exist, this is a new channel. Ask these three things in one short message, and accept "you choose":
+If the file does not exist, this is a new channel. Ask these four things in one short message, and accept "you choose":
 
 1. What is the channel about? Offer three ideas, such as an original anime story, strange true facts or tiny moral stories.
 2. Which language?
 3. Do you have a picture of your main character? If so, save it as `channel/hero.png`.
+4. Which voices? Point to `voice-samples.mp3` and the numbers in `VOICES.md`. They can also use their own voice.
 
 Then write `channel.md` with these parts:
 
@@ -23,7 +24,7 @@ Then write `channel.md` with these parts:
 - **Hero:** one original character with a name, age, clothes, colours, a funny habit and a voice. Write the exact English description to paste into every `show`.
 - **Others:** up to four people or creatures who return, described the same way.
 - **Look:** one stylised art style and light, used in every reel.
-- **Cast:** the `voices` for `reel.json`. Good Kokoro voices are `am_fenrir`, `am_michael`, `am_puck`, `am_onyx`, `bm_george` and `bm_lewis` for men, and `af_heart`, `af_bella` and `bf_emma` for women.
+- **Cast:** the `voices` for `reel.json`, one name from `VOICES.md` for each character. If the user records their own voice, write `clone` instead. Change them whenever the user asks.
 - **Story plan:** if it is a series, ten episodes in one line each, with a question at the end of every one.
 - **Never:** what this channel does not do.
 
