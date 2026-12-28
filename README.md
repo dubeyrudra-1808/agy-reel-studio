@@ -45,6 +45,22 @@ few tries. Your own idea for a style works too.
 
 <img src="docs/styles.jpg" width="100%" alt="The same scene as 2D anime, 3D cartoon, claymation, paper cut-out, comic book, watercolour, pixel art and oil painting">
 
+## More than story reels
+
+The same studio makes the formats people actually ask for:
+
+- **Lyrical reels** — give it a song and the words; every line lands on screen
+  exactly when it is sung, karaoke-style, over your artwork. Say
+  "lyric video for this song".
+- **3D animation** — a real-time Three.js scene (a train over a bridge, a city
+  flythrough, a product orbit) rendered frame by frame. No video model, no
+  GPU, every frame exact. The trick is naming real 3D techniques instead of
+  feelings: PBR materials, HDRI lighting, soft shadows, fog, bloom. Say
+  "3D animation of a train crossing a bridge at sunset".
+- **96 skills in all** — weddings, podcasts, ads, tutorials, sports, news and
+  more. The agent picks the right one; the full list is in
+  [docs/SKILLS.md](docs/SKILLS.md).
+
 ## What you get
 
 | | |
@@ -120,7 +136,8 @@ your own voice. You can change them at any time: just tell `agy`.
 | `reel.py` | Turns `reel.json` into a reel in two steps: `draft`, then `render` after the agent improves the edit |
 | `voice.py`, `images.py`, `animate.py` | Voices, pictures and motion |
 | `gpu.py` | Rents the Colab GPU, survives dropped connections, and always releases the machine |
-| `pack/` | The editing engine: timeline, captions, sound, quality checks, 46 styles |
+| `pack/` | The editing engine: timeline, captions, sound, quality checks, and [96 skills](docs/SKILLS.md) |
+| `scripts/check_skills.py` | Checks every skill and regenerates the skills index |
 | `FIXES.md` | Known problems. The agent reads it, and adds what it learns |
 
 Every script has a self-test: `.venv\Scripts\python.exe reel.py --self-test`
