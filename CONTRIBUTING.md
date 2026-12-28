@@ -9,10 +9,10 @@ pictures, motion or editing. Remove your email address and any sign-in link firs
 
 ## Change the code
 
-- Every script has a self-test. Run all five before you open a pull request:
+- Every script has a self-test. Run all six before you open a pull request:
 
   ```powershell
-  foreach ($s in 'gpu', 'voice', 'images', 'animate', 'reel') { .venv\Scripts\python.exe "$s.py" --self-test }
+  foreach ($s in 'gpu', 'voice', 'images', 'animate', 'reel', 'lyric') { .venv\Scripts\python.exe "$s.py" --self-test }
   ```
 
 - If you change what runs on the GPU, make one real reel and say in the pull request which part you tested.

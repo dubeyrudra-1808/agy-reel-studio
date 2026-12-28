@@ -5,7 +5,7 @@ description: Makes a finished AI-generated vertical reel (Instagram Reels, YouTu
 
 # Make a reel
 
-The user wants no manual work. After the channel exists, do every step yourself, and do not ask questions unless a step fails twice.
+The user wants no manual work. First agree on the plan as `AGENTS.md` says: idea, script, look and voices. After the user says yes, do every step yourself, and do not ask questions unless a step fails twice.
 
 ## 0. Know the channel
 

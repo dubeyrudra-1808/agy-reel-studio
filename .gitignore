@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 *.log
+desktop.ini
 # your channel, your files and your videos stay on your PC
 channel.md
 channel/

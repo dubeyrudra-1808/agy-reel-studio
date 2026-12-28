@@ -21,7 +21,7 @@ uv pip install --python .venv\Scripts\python.exe --only-binary :all: -r requirem
 .venv\Scripts\python.exe -m playwright install chromium; Assert-Ok 'Chromium'
 if (-not (Get-Command colab -ErrorAction SilentlyContinue)) { uv tool install google-colab-cli==0.8.1; Assert-Ok 'Colab CLI' }
 New-Item -ItemType Directory -Force channel, footage, music, reels, UPLOAD | Out-Null
-foreach ($s in 'gpu', 'voice', 'images', 'animate', 'reel') { .venv\Scripts\python.exe "$s.py" --self-test; Assert-Ok "$s.py" }
+foreach ($s in 'gpu', 'voice', 'images', 'animate', 'reel', 'lyric') { .venv\Scripts\python.exe "$s.py" --self-test; Assert-Ok "$s.py" }
 
 Write-Host "`nReady. Two steps are left, once:"
 Write-Host "1. Run: colab usage     and sign in with a personal Google account."

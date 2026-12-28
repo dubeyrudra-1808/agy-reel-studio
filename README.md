@@ -32,11 +32,11 @@ powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
 
 1. Run the three lines above. The setup asks before it installs a missing program.
-2. Run `colab usage` and sign in with Google, once.
+2. Run `colab usage` and sign in with Google, once. 3D song reels work without this step.
 3. Run `agy` and say **make a video**.
 
 The first time, you choose the theme, art style, character, voices, caption style and length, or say "you choose".
-After that, "make a video" is all you say. The reel and its caption, title and hashtags appear in `UPLOAD/`.
+After that, say "make a video", answer a few questions with a number, and say yes to the plan. The reel and its caption, title and hashtags appear in `UPLOAD/`.
 
 ## Pick any look
 
@@ -49,14 +49,23 @@ few tries. Your own idea for a style works too.
 
 The same studio makes the formats people actually ask for:
 
-- **Lyrical reels** — give it a song and the words; every line lands on screen
-  exactly when it is sung, karaoke-style, over your artwork. Say
-  "lyric video for this song".
-- **3D animation** — a real-time Three.js scene (a train over a bridge, a city
-  flythrough, a product orbit) rendered frame by frame. No video model, no
-  GPU, every frame exact. The trick is naming real 3D techniques instead of
-  feelings: PBR materials, HDRI lighting, soft shadows, fog, bloom. Say
-  "3D animation of a train crossing a bridge at sunset".
+- **Song reels in 3D:** name a famous song. The agent finds the words and their times, and a 3D couple lives the song
+  while every word appears as it is sung. The camera never stops. It is made on your PC in about 6 minutes, without
+  Colab. The video is silent: you add the song in the Instagram app, and a text file tells you the second to start at.
+  Say "make a song reel".
+- **Stories in the same 3D world:** a narrator and two characters with their own voices. Say "make a 3D story".
+- **Pictures that zoom and pan:** your photos or AI pictures, for a song or a story. Say "make a photo reel".
+
+Pick one of six looks for the 3D world:
+
+<img src="docs/lyric-styles.jpg" width="100%" alt="The same two scenes as voxel, clay, toy, toon, paper and neon">
+
+The agent asks what you want, shows you the whole plan, and starts building only when you say yes.
+
+There is more for the curious:
+
+- **Other 3D scenes** (experimental): `pack/threejs-3d` teaches the agent to write a new Three.js scene, such as a train
+  on a bridge. There is no ready scene for it yet.
 - **96 skills in all** — weddings, podcasts, ads, tutorials, sports, news and
   more. The agent picks the right one; the full list is in
   [docs/SKILLS.md](docs/SKILLS.md).
@@ -84,7 +93,7 @@ Say "make a video" in `agy`, or double-click `Make Reel.cmd`.
 `agy` asks before it runs a command. For the two `reel.py` commands you can choose "always allow". Do not allow
 everything.
 
-A reel takes about 45 minutes, and most of that is waiting for the free GPU. The studio keeps the PC awake while
+A 3D song reel takes about 6 minutes. A story with moving AI clips takes about 45, and most of that is waiting for the free GPU. The studio keeps the PC awake while
 it works, but leave the lid open and the charger in. You post the video yourself.
 
 ## Change anything
@@ -123,10 +132,13 @@ your own voice. You can change them at any time: just tell `agy`.
 - **Earning money:** YouTube does not pay for
   [mass-produced or template content](https://support.google.com/youtube/answer/1311392). Tell your own stories.
 - **Views:** no tool can promise them.
+- **Songs:** the studio never downloads music. Whether your account may use a song, and show its words, depends on the
+  song and on Instagram's rules. Business accounts have a smaller music library.
 - **Voices and faces:** clone only your own voice, or one you have permission to use. Do not use real people or
   characters from existing shows.
 - **Privacy:** your scripts, prompts, hero picture and voice sample go to a temporary Colab machine, which is released
-  after each step. Your channel files and videos are in `.gitignore`, so they stay out of Git.
+  after each step. Your channel files and videos are in `.gitignore`, so they stay out of Git. For a song reel, the name of the song goes to
+  [lrclib.net](https://lrclib.net), a free public list of song words.
 
 ## How it works
 
@@ -134,6 +146,7 @@ your own voice. You can change them at any time: just tell `agy`.
 | --- | --- |
 | `.agents/skills/make-reel/SKILL.md` | The steps the agent follows, from idea to final check |
 | `reel.py` | Turns `reel.json` into a reel in two steps: `draft`, then `render` after the agent improves the edit |
+| `lyric.py`, `lyric.html` | Turns a song and its words into a 3D story reel, on your own graphics chip |
 | `voice.py`, `images.py`, `animate.py` | Voices, pictures and motion |
 | `gpu.py` | Rents the Colab GPU, survives dropped connections, and always releases the machine |
 | `pack/` | The editing engine: timeline, captions, sound, quality checks, and [96 skills](docs/SKILLS.md) |
@@ -171,3 +184,6 @@ The scripts download these models when they run:
 | [Chatterbox](https://github.com/resemble-ai/chatterbox) | other languages, voice cloning | MIT |
 
 Chatterbox adds an inaudible watermark to its audio.
+
+The 3D reels use [Three.js](https://threejs.org) (MIT) and the font [Baloo 2](https://fonts.google.com/specimen/Baloo+2)
+(OFL), both loaded from the internet while the video is made.
