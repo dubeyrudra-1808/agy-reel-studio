@@ -2,26 +2,31 @@
 
 # agy reel studio
 
-### Say "make a video". Get a finished animated reel.
+### Say what you want. Get a finished reel.
 
-Story, voices, moving characters, captions, editing and the text for your post, all made by an AI agent.<br>
-**Free GPU. No API keys. No subscriptions.**
+Song reels and stories in 3D, animated AI stories, and photo reels. An AI agent plans it with you, makes it, checks it
+and writes the text for your post.<br>
+**No API keys. No subscriptions. 3D reels are made on your own PC.**
 
+[![self-tests](https://github.com/dubeyrudra-1808/agy-reel-studio/actions/workflows/test.yml/badge.svg)](https://github.com/dubeyrudra-1808/agy-reel-studio/actions/workflows/test.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-22c55e?style=flat-square)](LICENSE)
 ![Cost: 0 dollars](https://img.shields.io/badge/cost-%240-f5b942?style=flat-square)
 ![No API keys](https://img.shields.io/badge/API_keys-none-7b3df0?style=flat-square)
 ![Windows 11](https://img.shields.io/badge/Windows-11-2e5bff?style=flat-square)
 ![Voices in 23 languages](https://img.shields.io/badge/voices-23_languages-ef4444?style=flat-square)
 
-<img src="docs/demo.gif" width="300" alt="An animated claymation reel about a watchmaker, with captions">
-
-**[Watch the full 30 seconds with sound](https://github.com/dubeyrudra-1808/agy-reel-studio/releases/latest)**
+| 3D story, about 15 minutes to make | AI clips, about 45 minutes to make |
+| :---: | :---: |
+| <img src="docs/demo-3d.gif" width="270" alt="A 3D couple under the moon, in the field and under sky lanterns, with captions"> | <img src="docs/demo.gif" width="270" alt="An animated claymation reel about a watchmaker, with captions"> |
+| **[Watch it with sound](https://github.com/dubeyrudra-1808/agy-reel-studio/releases/tag/v1.1.0)** | **[Watch it with sound](https://github.com/dubeyrudra-1808/agy-reel-studio/releases/tag/v1.0.0)** |
 
 </div>
 
-The agent got one line: *"make a video. This is a new channel: English, you choose the theme."* It invented the channel,
-the watchmaker and the twist, cast three voices, animated nine scenes, edited them, checked its own work and fixed
-what it did not like.
+**Left:** the agent offered three ideas, and the answer was "2, 1, 1". It wrote the script, chose the scenes, three voices
+and the clothes, showed the plan, and built it after a yes.
+
+**Right:** the agent got one line, *"make a video. This is a new channel: English, you choose the theme."* It invented the
+channel, the watchmaker and the twist, cast three voices, animated nine scenes, and fixed what it did not like.
 
 ## Three steps
 
@@ -36,18 +41,10 @@ powershell -ExecutionPolicy Bypass -File setup.ps1
 3. Run `agy` and say **make a video**.
 
 The first time, you choose the theme, art style, character, voices, caption style and length, or say "you choose".
-After that, say "make a video", answer a few questions with a number, and say yes to the plan. The reel and its caption, title and hashtags appear in `UPLOAD/`.
+After that, say "make a video", answer a few questions with a number, and say yes to the plan. The reel and its caption,
+title and hashtags appear in `UPLOAD/`.
 
-## Pick any look
-
-One scene, eight styles, all made on the free GPU. A picture takes about 12 seconds, so it is easy to pick the best of a
-few tries. Your own idea for a style works too.
-
-<img src="docs/styles.jpg" width="100%" alt="The same scene as 2D anime, 3D cartoon, claymation, paper cut-out, comic book, watercolour, pixel art and oil painting">
-
-## More than story reels
-
-The same studio makes the formats people actually ask for:
+## What it can make
 
 - **Song reels in 3D:** name a famous song. The agent finds the words and their times, and a 3D couple lives the song
   while every word appears as it is sung. The camera never stops. It is made on your PC in about 6 minutes, without
@@ -55,6 +52,9 @@ The same studio makes the formats people actually ask for:
   Say "make a song reel".
 - **Stories in the same 3D world:** a narrator and two characters with their own voices. Say "make a 3D story".
 - **Pictures that zoom and pan:** your photos or AI pictures, for a song or a story. Say "make a photo reel".
+- **Stories with moving AI clips:** your own character in any world you can describe, made on a free Colab GPU. Say
+  "make a video".
+- **An edit of a video you filmed:** put it in `footage/` and say what you want.
 
 Pick one of six looks for the 3D world:
 
@@ -70,6 +70,13 @@ There is more for the curious:
   more. The agent picks the right one; the full list is in
   [docs/SKILLS.md](docs/SKILLS.md).
 
+## Pick any look for AI pictures
+
+One scene, eight styles, all made on the free GPU. A picture takes about 12 seconds, so it is easy to pick the best of a
+few tries. Your own idea for a style works too.
+
+<img src="docs/styles.jpg" width="100%" alt="The same scene as 2D anime, 3D cartoon, claymation, paper cut-out, comic book, watercolour, pixel art and oil painting">
+
 ## What you get
 
 | | |
@@ -83,7 +90,8 @@ There is more for the curious:
 
 ## What you need
 
-- Windows 11, 8 GB of RAM and about 10 GB of free disk space. No graphics card is needed.
+- Windows 11, 8 GB of RAM and about 10 GB of free disk space. No graphics card is needed: the graphics
+  chip built into the processor is enough for 3D.
 - A Google account for Antigravity and Colab. Use a personal one: the Colab tool asks for wide access to Google Cloud.
 
 ## Daily use

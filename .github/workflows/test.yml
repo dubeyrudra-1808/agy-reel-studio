@@ -1,0 +1,32 @@
+name: self-tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy
+      - name: Self-test of every script
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          foreach ($s in 'gpu', 'voice', 'images', 'animate', 'reel', 'lyric') {
+            python "$s.py" --self-test
+            if ($LASTEXITCODE) { throw "$s.py failed" }
+          }
+      - name: Skills are valid and docs/SKILLS.md is up to date
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python scripts/check_skills.py
+          if ($LASTEXITCODE) { throw "check_skills.py failed" }
+          git diff --exit-code --ignore-cr-at-eol docs/SKILLS.md

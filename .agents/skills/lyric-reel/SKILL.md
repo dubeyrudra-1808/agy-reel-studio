@@ -7,7 +7,7 @@ description: Makes the smooth reels of lyric.py - a famous song with its words o
 
 | | Song: words on screen as they are sung | Story: voices tell it |
 | --- | --- | --- |
-| **3D couple** | this PC only, about 6 minutes | voice from Colab, about 5 minutes, then 6 on this PC |
+| **3D couple** | this PC only, about 6 minutes | voice from Colab, about 8 minutes, then 6 on this PC |
 | **Pictures that zoom and pan** | pictures from Colab, about 10 minutes, then 3 | voice and pictures from Colab, about 15 minutes, then 3 |
 
 With the user's own photos no pictures are made on Colab.
